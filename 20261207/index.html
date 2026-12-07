@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20261207 KTV 歡唱曲目</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal, a family night out; big and easy to tap for older eyes
+   IDEA: a KTV song-request booklet with a remote control pinned on top
+   PICTURE: the working player + the song list itself
+   COLOUR and TYPE: wine-red lounge ground, cream text, rose accent; Noto Sans TC/JP, large
+   LAYOUT: one column, sticky player, cards with huge hanging times */
+:root{color-scheme:dark;--bg:#2a0d18;--card:#3b1424;--card2:#4a1a2e;--ink:#fbeee6;--mute:#d9b8b8;--acc:#ff7a8a;--gold:#f3c969;--line:#5c2638}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{padding:24px max(5vw,16px) 12px;max-width:820px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:15px}
+.player{position:sticky;top:0;z-index:5;background:#1d0710;border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0008}
+.pin{max-width:820px;margin:0 auto;padding:10px max(5vw,16px) 12px}
+.pick{display:flex;align-items:center;justify-content:center;min-height:52px;margin-bottom:10px;border-radius:12px;background:var(--gold);color:#2a0d18;font-weight:700;font-size:17px;cursor:pointer;text-align:center;padding:6px 12px}
+.pick.ok{display:none}
+.now{font-size:15px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pp{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#2a0d18;font-size:24px;flex:none}
+.sk{background:var(--card2);padding:0 12px;font-size:15px;flex:none}
+.clock{font-variant-numeric:tabular-nums;font-size:15px;margin-left:auto;white-space:nowrap}
+input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--acc);height:28px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;max-width:820px;margin:0 auto;padding:14px max(5vw,16px) 4px}
+.chip{background:var(--card);padding:0 16px;font-size:15px;border:1px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.go{margin-left:auto;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:0 14px;font-size:15px}
+ol{list-style:none;margin:0 auto;padding:8px max(5vw,16px) 24px;max-width:820px;display:grid;gap:10px}
+li{cursor:pointer;background:var(--card);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;border:2px solid transparent}
+li.on{border-color:var(--acc);background:var(--card2)}
+.t{grid-row:span 3;align-self:start;background:var(--ink);color:var(--bg);font-weight:900;font-size:17px;padding:0 12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+li.on .t{background:var(--acc)}
+.ti{font-size:19px;font-weight:700;line-height:1.35}
+.ti small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.meta{font-size:14px;color:var(--mute)}
+.key{font-size:16px}
+.key b{color:var(--gold);font-weight:700}
+.kt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kt button{min-height:44px;padding:0 10px;font-size:14px;background:#1d0710;border:1px solid var(--line);color:var(--gold);font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);text-align:center;padding:20px}
+footer{max-width:820px;margin:0 auto;padding:8px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+footer p{margin:4px 0}
+@media(max-width:420px){li{grid-template-columns:minmax(0,1fr)}.t{grid-row:auto;justify-self:start}}
+@media(prefers-reduced-motion:no-preference){li{transition:background .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<header>
+<h1>20261207 KTV 歡唱曲目</h1>
+<p class="sub">全長 2:21:44 · 共 38 段 · 點任一首歌就從那裡播放；關掉螢幕也能繼續聽，鎖定畫面的「上一首／下一首」可以換歌</p>
+</header>
+
+<div class="player">
+<div class="pin">
+<div class="pick" id="pick">⏳ 錄音載入中…</div>
+<div class="now" id="now">尚未播放</div>
+<div class="row">
+<button class="pp" id="pp" aria-label="播放">▶</button>
+<button class="sk" id="b10">−10秒</button>
+<button class="sk" id="f10">+10秒</button>
+<span class="clock" id="clock">00:00:00 / 02:21:44</span>
+</div>
+<input type="range" id="bar" min="0" max="8504" value="0" step="1" aria-label="播放位置">
+</div>
+</div>
+
+<div class="tools" id="tools">
+<button class="chip" data-f="全部" aria-pressed="true">全部</button>
+<button class="chip" data-f="日文" aria-pressed="false">日文</button>
+<button class="chip" data-f="國語" aria-pressed="false">國語</button>
+<button class="chip" data-f="台語" aria-pressed="false">台語</button>
+<button class="go" id="go">目前歌曲 ↓</button>
+</div>
+
+<ol id="list"></ol>
+
+<footer>
+<p>歌名與演唱者由 Gemini 聽寫整理；Key 是用程式分析伴奏推估的（主音約六成正確），僅供參考，括號內是第二可能。</p>
+<p>演唱者：女聲1 音色較低沉渾厚，女聲2 較清亮高亢，男聲1 為主要男聲；「?」表示不確定。</p>
+<p>由小雲整理</p>
+</footer>
+
+<audio id="au" src="audio.m4a" preload="metadata" playsinline></audio>
+
+<script>
+{
+const S=[
+["00:00:00", "浮草ぐらし", "", "日文", "女聲1", "推估 G（或 Gm）", ""],
+["00:00:24", "浮草ぐらし", "", "日文", "女聲1、男聲1", "推估 G（或 C）", ""],
+["00:02:35", "浮草ぐらし", "從頭完整再唱一次", "日文", "女聲1、男聲1", "推估 Cm（或 A♭）", ""],
+["00:06:11", "潮来笠", "唱第一段後停止", "日文", "男聲1、女聲1", "推估 Cm（或 Gm）", ""],
+["00:07:32", "胭脂人生", "", "台語", "女聲2、女聲1", "推估 Cm（或 G）；現場說：降兩key", "00:07:36"],
+["00:10:52", "恋をするなら", "", "日文", "男聲1", "推估 G（或 Gm）", ""],
+["00:12:30", "故郷的月", "", "台語", "女聲2", "推估 C（或 G）", ""],
+["00:16:52", "故郷的月", "再唱一次", "台語", "女聲2、女聲1", "推估 E♭（或 Cm）；現場說：降一調、降一", "00:19:02"],
+["00:20:03", "ひとり酒場で", "", "日文", "女聲2", "推估 E♭（或 Cm）", ""],
+["00:24:19", "とまり木", "", "日文", "女聲2、女聲1", "推估 A♭（或 Fm）；現場說：降一調、降一", "00:24:19"],
+["00:28:00", "?", "歌詞片段「流れて……あしたの行方は知らないの……」", "日文", "女聲2、女聲1", "推估 F#m（或 C#m）", ""],
+["00:31:55", "潮来笠", "", "日文", "女聲2、女聲1", "推估 G（或 Cm）", ""],
+["00:35:40", "花笠道中", "", "日文", "女聲2、女聲1?", "推估 G（或 Gm）", ""],
+["00:39:08", "君無愁", "", "國語", "男聲1", "推估 G（或 C）", ""],
+["00:42:05", "波止場しぐれ", "", "日文", "女聲2、女聲1", "推估 A♭（或 A♭m）", ""],
+["00:46:13", "遲來的愛", "", "國語", "男聲1", "推估 C#（或 C#m）", ""],
+["00:50:13", "影を慕いて", "", "日文", "男聲1", "推估 Bm（或 F#m）", ""],
+["00:55:11", "北空港", "", "日文", "女聲2、男聲1", "推估 Em（或 Bm）", ""],
+["00:59:35", "波止場しぐれ", "", "日文", "女聲2、女聲1", "推估 A♭（或 A♭m）", ""],
+["01:04:30", "雨の永東橋", "", "日文", "女聲2、女聲1", "推估 D（或 G）", ""],
+["01:08:36", "?", "歌詞片段「よせと 思い出す……落ちた涙の……」", "日文", "女聲2", "推估 C（或 G）", ""],
+["01:12:25", "宗右衛門町ブルース", "", "日文", "女聲2", "推估 C（或 Gm）", ""],
+["01:16:05", "?", "歌詞片段「……無情……天註定……」", "台語", "女聲2?", "推估 B（或 Bm）", ""],
+["01:20:05", "千江樓", "", "台語", "男聲1", "推估 E（或 C#m）", ""],
+["01:24:02", "自作多情", "", "台語", "男聲1", "推估 D（或 G）", ""],
+["01:28:30", "柔", "", "日文", "女聲1、女聲2?", "推估 D（或 G）", ""],
+["01:32:03", "細雪", "", "日文", "女聲2", "推估 Cm（或 C）", ""],
+["01:34:41", "細雪", "", "日文", "女聲2", "推估 Cm（或 C）", ""],
+["01:38:05", "天際", "", "國語", "男聲1、女聲2?", "推估 Fm（或 A♭）", ""],
+["01:44:08", "昔の名前で出ています", "", "日文", "女聲2、女聲1", "推估 Dm（或 D）", ""],
+["01:48:00", "昔の名前で出ています", "", "日文", "女聲2、女聲1?", "推估 D（或 Dm）", ""],
+["01:50:42", "西海情歌", "", "國語", "男聲1、女聲2", "推估 A♭（或 E♭）；現場說：降三Key", "01:52:36"],
+["01:54:33", "西海情歌", "", "國語", "男聲1、女聲2、女聲1", "推估 F#m（或 Bm）；現場說：升三Key、升一Key、降八度、五Key、12Key、六Key", "01:54:24、01:54:57"],
+["02:00:05", "女人的一生", "", "台語", "女聲2", "推估 G（或 C）", ""],
+["02:03:44", "鴛鴦溪", "", "台語", "女聲2", "推估 Gm（或 G）", ""],
+["02:08:15", "女人的一生", "", "台語", "女聲2、女聲1", "推估 C（或 G）", ""],
+["02:11:55", "你是我的眼", "", "國語", "男聲1", "推估 G（或 Gm）", ""],
+["02:17:45", "你是我的生命", "", "台語", "男聲1", "推估 C#m（或 C#）", ""]
+];
+const sec=s=>{const[h,m,x]=s.split(':').map(Number);return h*3600+m*60+x};
+const fmt=n=>{n=Math.max(0,Math.floor(n));return[n/3600|0,(n%3600)/60|0,n%60].map(v=>String(v).padStart(2,'0')).join(':')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const songs=S.map((r,i)=>({i,start:sec(r[0]),t:r[0],title:r[1],note:r[2],lang:r[3],who:r[4],key:r[5],kt:[...new Set((r[6].match(/\d{2}:\d{2}:\d{2}/g)||[]))]}));
+const au=document.getElementById('au'),list=document.getElementById('list'),pp=document.getElementById('pp'),bar=document.getElementById('bar'),clock=document.getElementById('clock'),now=document.getElementById('now');
+let filt='全部',cur=-1,dur=8504,drag=false;
+const render=()=>{
+  const v=songs.filter(s=>filt==='全部'||s.lang===filt);
+  list.innerHTML=v.length?v.map(s=>`<li id="s${s.i}" class="${s.i===cur?'on':''}">
+<button class="t" data-t="${s.start}" aria-label="從 ${s.t} 播放">▶ ${s.t}</button>
+<div class="ti">${esc(s.title)}${s.note?`<small>${esc(s.note)}</small>`:''}</div>
+<div class="meta">${esc(s.lang)} · ${esc(s.who)}</div>
+<div class="key">Key：<b>${esc(s.key)}</b>${s.kt.length?`<div class="kt">${s.kt.map(k=>`<button data-t="${sec(k)}" aria-label="聽 ${k} 說 Key">說Key ${k}</button>`).join('')}</div>`:''}</div>
+</li>`).join(''):'<li class="empty">沒有這類歌曲</li>';
+};
+const play=()=>{const p=au.play();if(p&&p.catch)p.catch(()=>{})};
+const seek=t=>{au.currentTime=t;play()};
+const mark=()=>{
+  const t=au.currentTime;let k=-1;
+  for(const s of songs){if(s.start<=t+0.5)k=s.i}
+  if(k!==cur){
+    document.getElementById('s'+cur)?.classList.remove('on');
+    cur=k;document.getElementById('s'+cur)?.classList.add('on');meta();
+  }
+  now.textContent=cur>=0?`現在：${songs[cur].title}${songs[cur].note&&songs[cur].title!=='?'?'':''}（${songs[cur].lang}・${songs[cur].who}）`:'尚未播放';
+};
+
+const MS='mediaSession' in navigator?navigator.mediaSession:null;
+const meta=()=>{if(!MS||cur<0)return;const s=songs[cur];try{MS.metadata=new MediaMetadata({title:(s.title==='?'?'（歌名待確認）':s.title)+'｜Key '+s.key.replace(/[「」]/g,''),artist:s.lang+'・'+s.who,album:'2026.11.27 KTV 歡唱紀錄'})}catch(e){}};
+const jump=d=>{const t=au.currentTime;let k=cur<0?0:cur;if(d<0){k=(t-songs[k].start>3)?k:Math.max(0,k-1)}else{k=Math.min(songs.length-1,k+1)}seek(songs[k].start)};
+if(MS){const h=(a,f)=>{try{MS.setActionHandler(a,f)}catch(e){}};
+h('play',play);h('pause',()=>au.pause());h('previoustrack',()=>jump(-1));h('nexttrack',()=>jump(1));
+h('seekbackward',()=>{au.currentTime=Math.max(0,au.currentTime-10)});h('seekforward',()=>{au.currentTime=Math.min(dur,au.currentTime+10)});}
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){seek(+b.dataset.t);return}const li=e.target.closest('li[id]');if(li)seek(songs[+li.id.slice(1)].start)});
+pp.addEventListener('click',()=>{au.paused?play():au.pause()});
+document.getElementById('b10').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-10)});
+document.getElementById('f10').addEventListener('click',()=>{au.currentTime=Math.min(dur,au.currentTime+10)});
+document.getElementById('go').addEventListener('click',()=>{const el=document.getElementById('s'+(cur<0?0:cur));if(el)el.scrollIntoView({block:'center'})});
+document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+bar.addEventListener('input',()=>{drag=true;clock.textContent=`${fmt(+bar.value)} / ${fmt(dur)}`});
+bar.addEventListener('change',()=>{drag=false;au.currentTime=+bar.value});
+const pick=document.getElementById('pick');
+
+const onMeta=()=>{pick.classList.add('ok');if(isFinite(au.duration)){dur=au.duration;bar.max=Math.floor(dur)}
+  try{const p=+localStorage.getItem('ktv20261207pos');if(p>0&&p<dur)au.currentTime=p}catch(e){}};au.addEventListener('loadedmetadata',onMeta);if(au.readyState>=1)onMeta();
+let last=0;
+au.addEventListener('timeupdate',()=>{
+  if(!drag){bar.value=Math.floor(au.currentTime);clock.textContent=`${fmt(au.currentTime)} / ${fmt(dur)}`}
+  mark();
+  if(Math.abs(au.currentTime-last)>5){last=au.currentTime;try{localStorage.setItem('ktv20261207pos',String(Math.floor(last)))}catch(e){}}
+});
+au.addEventListener('play',()=>{pp.textContent='❚❚';pp.setAttribute('aria-label','暫停')});
+au.addEventListener('pause',()=>{pp.textContent='▶';pp.setAttribute('aria-label','播放')});
+render();
+}
+</script>
+</body>
+</html>
